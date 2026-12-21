@@ -10,3 +10,4 @@ def get_required_input(prompt):
 
 
 job_title = get_required_input("What job are you looking for? ")
+city = get_required_input("which city are you looking for job in? ")
