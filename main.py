@@ -54,8 +54,11 @@ def search_jobs(job_title,city,limit):
 
 #! ---------- Function:  ----------
 #! ---------- Function:  ----------
-job_title= get_required_input("What job are you looking for? ")
-city= get_required_input("which city are you looking for job in? ")
+job_title=get_required_input("What job are you looking for? ")
+city=get_required_input("which city are you looking for job in? ")
+while city not in municipality_codes :
+    print("Sorry, this city is not supported. Try: lulea, umea, stockholm")
+    city=get_required_input("which city are you looking for job in? ")
 number_of_ads= get_number("How many ads would you like to see? ")
 
 jobs = search_jobs(job_title, city , number_of_ads)
