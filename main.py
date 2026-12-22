@@ -17,8 +17,8 @@ def get_required_input(prompt):
 #! ---------- Function: GET NUMBER ----------
 def get_number(prompt):
     answer = get_required_input(prompt)
-    while not answer.isdigit():
-        print("Please enter a number, for example 5. ")
+    while not answer.isdigit() or int(answer)== 0 :
+        print("Please enter a number greater than 0, for example 5. ")
         answer = get_required_input(prompt)
     answer = int(answer)
     return answer 
