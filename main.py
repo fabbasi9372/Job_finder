@@ -4,6 +4,11 @@ import requests
 
 url = "https://jobsearch.api.jobtechdev.se/search"
 
+municipality_codes = {
+    'lulea' : '2580' ,
+    'umea' : '2480' ,
+    'stockholm' : '0180' ,
+}
 
 
 
@@ -33,10 +38,17 @@ def get_number(prompt):
 def search_jobs(job_title,city,limit):
     params = {
         'q' : job_title,
-        'municipality' : city ,
+        'municipality' : municipality_codes[city] ,
         'limit' : limit
     }
-    print(params)
+    response = requests.get(url=url,params=params,timeout=15)
+    print(response.status_code)
+    print(response.url)
+    data = response.json()
+    print(data.keys())
+    print(data['total'])
+    print(len(data['hits']))
+
 
 #! ---------- Function:  ----------
 #! ---------- Function:  ----------
