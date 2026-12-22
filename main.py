@@ -1,3 +1,16 @@
+import requests
+
+
+
+url = "https://jobsearch.api.jobtechdev.se/search"
+
+
+
+
+
+
+
+
 
 #! ---------- Function: GET REQUIRED INPUT ----------
 def get_required_input(prompt):
@@ -6,13 +19,6 @@ def get_required_input(prompt):
         print("This field can not be empty. Please try again!")
         user_answer = input(prompt).strip()
     return user_answer
-
-#! ---------- Function:  ----------
-#! ---------- Function:  ----------
-#! ---------- Function:  ----------
-#! ---------- Function:  ----------
-
-
 
 #! ---------- Function: GET NUMBER ----------
 def get_number(prompt):
@@ -23,10 +29,29 @@ def get_number(prompt):
     answer = int(answer)
     return answer 
 
+#! ---------- Function: SEARCH JOBS ----------
+def search_jobs(job_title,city,limit):
+    params = {
+        'q' : job_title,
+        'municipality' : city ,
+        'limit' : limit
+    }
+    print(params)
 
-
-
-
+#! ---------- Function:  ----------
+#! ---------- Function:  ----------
 job_title= get_required_input("What job are you looking for? ")
 city= get_required_input("which city are you looking for job in? ")
 number_of_ads= get_number("How many ads would you like to see? ")
+
+search_jobs(job_title, city , number_of_ads)
+
+
+
+
+
+
+
+#! ---------- Function:  ----------
+#! ---------- Function:  ----------
+#! ---------- Function:  ----------
