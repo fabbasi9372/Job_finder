@@ -59,7 +59,12 @@ city= get_required_input("which city are you looking for job in? ")
 number_of_ads= get_number("How many ads would you like to see? ")
 
 jobs = search_jobs(job_title, city , number_of_ads)
-print(len(jobs))
+# print(len(jobs))
+# print(jobs[0].keys())
+
+for job in jobs:
+    print(job['headline'])
+    print(job['webpage_url'])
 
 
 
