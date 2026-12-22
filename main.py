@@ -42,12 +42,14 @@ def search_jobs(job_title,city,limit):
         'limit' : limit
     }
     response = requests.get(url=url,params=params,timeout=15)
-    print(response.status_code)
-    print(response.url)
     data = response.json()
-    print(data.keys())
-    print(data['total'])
-    print(len(data['hits']))
+    return data['hits']
+    # print(response.status_code)
+    # print(response.url)
+    # print(data.keys())
+    # print(data['total'])
+    # print(len(data['hits']))
+
 
 
 #! ---------- Function:  ----------
@@ -56,7 +58,8 @@ job_title= get_required_input("What job are you looking for? ")
 city= get_required_input("which city are you looking for job in? ")
 number_of_ads= get_number("How many ads would you like to see? ")
 
-search_jobs(job_title, city , number_of_ads)
+jobs = search_jobs(job_title, city , number_of_ads)
+print(len(jobs))
 
 
 
