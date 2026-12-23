@@ -85,6 +85,8 @@ for number,job in enumerate(jobs, start=1):
     deadline = job.get('application_deadline')
     if deadline is None or deadline == "" :
         deadline = "Not specified"
+    else :
+        deadline = deadline[:10]
     print(f"application_deadline: {deadline}")
 
 
