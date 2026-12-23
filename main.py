@@ -66,9 +66,14 @@ jobs = search_jobs(job_title, city , number_of_ads)
 # print(len(jobs))
 # print(jobs[0].keys())
 
-for job in jobs:
-    print(job['headline'])
+
+for number,job in enumerate(jobs, start=1):
+    print(f"job{number}: {job['headline']}")
     print(job['webpage_url'])
+    salary = job.get('salary_description')
+    if salary is None or salary == "" :
+        salary = "Not specified"
+    print(f"Salary: {salary}")
 
 
 
