@@ -66,28 +66,29 @@ jobs = search_jobs(job_title, city , number_of_ads)
 # print(len(jobs))
 # print(jobs[0].keys())
 # print(f"keys for jobs: {jobs[0].keys()}")
+if len(jobs) == 0 :
+    print("NO jobs found for this search")
+else:
+    for number,job in enumerate(jobs, start=1):
+        print(f"job{number}: {job['headline']}")
+        print(job['webpage_url'])
+        salary = job.get('salary_description')
+        if salary is None or salary == "" :
+            salary = "Not specified"
+        print(f"Salary: {salary}")
 
+        employer = job.get('employer') or {}
+        company = employer.get('name')
+        if company is None or company == "" :
+            company = "Not specified" 
+        print(f"Company: {company}")
 
-for number,job in enumerate(jobs, start=1):
-    print(f"job{number}: {job['headline']}")
-    print(job['webpage_url'])
-    salary = job.get('salary_description')
-    if salary is None or salary == "" :
-        salary = "Not specified"
-    print(f"Salary: {salary}")
-
-    employer = job.get('employer') or {}
-    company = employer.get('name')
-    if company is None or company == "" :
-        company = "Not specified" 
-    print(f"Company: {company}")
-
-    deadline = job.get('application_deadline')
-    if deadline is None or deadline == "" :
-        deadline = "Not specified"
-    else :
-        deadline = deadline[:10]
-    print(f"application_deadline: {deadline}")
+        deadline = job.get('application_deadline')
+        if deadline is None or deadline == "" :
+            deadline = "Not specified"
+        else :
+            deadline = deadline[:10]
+        print(f"application_deadline: {deadline}")
 
 
 
