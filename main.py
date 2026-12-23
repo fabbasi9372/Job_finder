@@ -41,14 +41,17 @@ def search_jobs(job_title,city,limit):
         'municipality' : municipality_codes[city] ,
         'limit' : limit
     }
-    response = requests.get(url=url,params=params,timeout=15)
-    data = response.json()
-    return data['hits']
+    try:
+        response = requests.get(url=url,params=params,timeout=15)
+        data = response.json()
+        return data['hits']
+    
+    except requests.exceptions.RequestException:
+        print("Could not connect. Check your internet connection.")
+        return None
     # print(response.status_code)
-    # print(response.url)
     # print(data.keys())
-    # print(data['total'])
-    # print(len(data['hits']))
+
 
 
 
@@ -63,10 +66,11 @@ while city not in municipality_codes :
 number_of_ads= get_number("How many ads would you like to see? ")
 
 jobs = search_jobs(job_title, city , number_of_ads)
-# print(len(jobs))
-# print(jobs[0].keys())
+if jobs is None:
+    print("Search failed. Please try again later.")
 # print(f"keys for jobs: {jobs[0].keys()}")
-if len(jobs) == 0 :
+
+elif len(jobs) == 0 :
     print("NO jobs found for this search")
 else:
     for number,job in enumerate(jobs, start=1):
@@ -89,7 +93,6 @@ else:
         else :
             deadline = deadline[:10]
         print(f"application_deadline: {deadline}")
-
 
 
 
