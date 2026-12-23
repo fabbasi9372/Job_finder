@@ -60,28 +60,38 @@ def show_jobs(jobs):
             print(f"Salary: {job.salary}")
             print(f"Company: {job.company}")
             print(f"application_deadline: {job.deadline}")
+            print(f"City: {job.city}")
+            print(f"Ad ID: {job.ad_id}")
+            print(f"Apply Information: {job.apply_info}")
 
 #! ---------- Function: CREATE JOBS ----------
 def create_job(ad) :
     title = ad['headline']
     link = ad['webpage_url']
 
-    salary = ad.get('salary_description')
-    if salary is None or salary =="":
-        salary = "Not specified"
-
+    salary = ad.get('salary_description')  or "Not specified"
+    # if salary is None or salary =="":
+    #     salary = "Not specified"
     employer = ad.get('employer') or {}
-    company = employer.get('name')
-    if company is None or company == "" :
-        company = "Not specified" 
+    company = employer.get('name')  or "Not specified"
 
-    deadline = ad.get('application_deadline')
-    if deadline is None or deadline == "" :
-        deadline = "Not specified"
-    else :
+    deadline = ad.get('application_deadline')  or "Not specified"
+    if deadline != "Not specified":
         deadline = deadline[:10]
+    # if deadline is None or deadline == "" :
+    #     deadline = "Not specified"
+    # else :
+    #     deadline = deadline[:10]
+    address = ad.get('workplace_address') or {}
+    city = address.get('city')  or "Not specified"
+    # if city is None or city == "" :
+    #     city = "Not specified"
+    ad_id = ad['id']
 
-    return Job(title, link, company, salary, deadline)
+    details = ad.get('application_details') or {}
+    apply_info = details.get('email') or details.get('url') or "Not specified"
+
+    return Job(title, link, company, salary, deadline,city,ad_id,apply_info)
 
 #! ---------- Function:  ----------
 job_title=get_required_input("What job are you looking for? ")
