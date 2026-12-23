@@ -44,6 +44,22 @@ def search_jobs(job_title,city,limit):
         return None
     # print(response.status_code)
     # print(data.keys())
+#! ---------- Function: SHOW JOBS ----------
+def show_jobs(jobs):
+    if jobs is None:
+        print("Search failed. Please try again later.")
+    # print(f"keys for jobs: {jobs[0].keys()}")
+    elif len(jobs) == 0 :
+        print("NO jobs found for this search")
+    else:
+        for number,ad in enumerate(jobs, start=1):
+            job = create_job(ad)
+            print(f"job{number}: {job.title}")
+            print(job.link)
+            print(f"Salary: {job.salary}")
+            print(f"Company: {job.company}")
+            print(f"application_deadline: {job.deadline}")
+
 #! ---------- Function: CREATE JOBS ----------
 def create_job(ad) :
     title = ad['headline']
@@ -76,19 +92,7 @@ while city not in municipality_codes :
 number_of_ads= get_number("How many ads would you like to see? ")
 
 jobs = search_jobs(job_title, city , number_of_ads)
-if jobs is None:
-    print("Search failed. Please try again later.")
-# print(f"keys for jobs: {jobs[0].keys()}")
-elif len(jobs) == 0 :
-    print("NO jobs found for this search")
-else:
-    for number,ad in enumerate(jobs, start=1):
-        job = create_job(ad)
-        print(f"job{number}: {job.title}")
-        print(job.link)
-        print(f"Salary: {job.salary}")
-        print(f"Company: {job.company}")
-        print(f"application_deadline: {job.deadline}")
+show_jobs(jobs)
 
 
 
@@ -96,7 +100,3 @@ else:
 
 
 
-
-#! ---------- Function:  ----------
-#! ---------- Function:  ----------
-#! ---------- Function:  ----------
