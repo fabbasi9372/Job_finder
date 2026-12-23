@@ -10,13 +10,6 @@ municipality_codes = {
     'stockholm' : '0180' ,
 }
 
-
-
-
-
-
-
-
 #! ---------- Function: GET REQUIRED INPUT ----------
 def get_required_input(prompt):
     user_answer = input(prompt).strip()
@@ -51,8 +44,6 @@ def search_jobs(job_title,city,limit):
         return None
     # print(response.status_code)
     # print(data.keys())
-
-
 #! ---------- Function: CREATE JOBS ----------
 def create_job(ad) :
     title = ad['headline']
@@ -75,9 +66,6 @@ def create_job(ad) :
 
     return Job(title, link, company, salary, deadline)
 
-
-
-
 #! ---------- Function:  ----------
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
@@ -91,30 +79,17 @@ jobs = search_jobs(job_title, city , number_of_ads)
 if jobs is None:
     print("Search failed. Please try again later.")
 # print(f"keys for jobs: {jobs[0].keys()}")
-
 elif len(jobs) == 0 :
     print("NO jobs found for this search")
 else:
-    for number,job in enumerate(jobs, start=1):
-        print(f"job{number}: {job['headline']}")
-        print(job['webpage_url'])
-        salary = job.get('salary_description')
-        if salary is None or salary == "" :
-            salary = "Not specified"
-        print(f"Salary: {salary}")
+    for number,ad in enumerate(jobs, start=1):
+        job = create_job(ad)
+        print(f"job{number}: {job.title}")
+        print(job.link)
+        print(f"Salary: {job.salary}")
+        print(f"Company: {job.company}")
+        print(f"application_deadline: {job.deadline}")
 
-        employer = job.get('employer') or {}
-        company = employer.get('name')
-        if company is None or company == "" :
-            company = "Not specified" 
-        print(f"Company: {company}")
-
-        deadline = job.get('application_deadline')
-        if deadline is None or deadline == "" :
-            deadline = "Not specified"
-        else :
-            deadline = deadline[:10]
-        print(f"application_deadline: {deadline}")
 
 
 
