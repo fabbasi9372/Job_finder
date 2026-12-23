@@ -1,5 +1,5 @@
 import requests
-
+from job_class import Job
 
 
 url = "https://jobsearch.api.jobtechdev.se/search"
@@ -53,9 +53,31 @@ def search_jobs(job_title,city,limit):
     # print(data.keys())
 
 
+#! ---------- Function: CREATE JOBS ----------
+def create_job(ad) :
+    title = ad['headline']
+    link = ad['webpage_url']
+
+    salary = ad.get('salary_description')
+    if salary is None or salary =="":
+        salary = "Not specified"
+
+    employer = ad.get('employer') or {}
+    company = employer.get('name')
+    if company is None or company == "" :
+        company = "Not specified" 
+
+    deadline = ad.get('application_deadline')
+    if deadline is None or deadline == "" :
+        deadline = "Not specified"
+    else :
+        deadline = deadline[:10]
+
+    return Job(title, link, company, salary, deadline)
 
 
-#! ---------- Function:  ----------
+
+
 #! ---------- Function:  ----------
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
