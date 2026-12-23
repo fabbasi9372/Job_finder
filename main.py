@@ -65,6 +65,7 @@ number_of_ads= get_number("How many ads would you like to see? ")
 jobs = search_jobs(job_title, city , number_of_ads)
 # print(len(jobs))
 # print(jobs[0].keys())
+# print(f"keys for jobs: {jobs[0].keys()}")
 
 
 for number,job in enumerate(jobs, start=1):
@@ -74,6 +75,13 @@ for number,job in enumerate(jobs, start=1):
     if salary is None or salary == "" :
         salary = "Not specified"
     print(f"Salary: {salary}")
+
+    employer = job.get('employer') or {}
+    company = employer.get('name')
+    if company is None or company == "" :
+        company = "Not specified" 
+    print(f"Company: {company}")
+
 
 
 
