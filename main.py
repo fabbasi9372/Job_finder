@@ -4,10 +4,11 @@ from job_class import Job
 
 url = "https://jobsearch.api.jobtechdev.se/search"
 
-municipality_codes = {
-    'lulea' : '2580' ,
-    'umea' : '2480' ,
-    'stockholm' : '0180' ,
+municipality_codes = { 
+    'lulea': '2580','pitea': '2581','boden': '2582','kalix': '2514',
+    'haparanda': '2583','alvsbyn': '2560','gallivare': '2523','kiruna': '2584',
+    'umea': '2480','stockholm': '0180','goteborg': '1480','malmo': '1280',
+    'uppsala': '0380','linkoping': '0580','orebro': '1880','vasteras' : '1980' ,
 }
 
 #! ---------- Function: GET REQUIRED INPUT ----------
@@ -86,7 +87,8 @@ def create_job(ad) :
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
 while city not in municipality_codes :
-    print("Sorry, this city is not supported. Try: lulea, umea, stockholm")
+    cities_text = ", ".join(municipality_codes.keys())
+    print(f"Sorry, this city is not supported. Try: {cities_text}")
     city=(get_required_input("which city are you looking for job in? ")).lower()
 
 number_of_ads= get_number("How many ads would you like to see? ")
