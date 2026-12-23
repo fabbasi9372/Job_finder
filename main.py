@@ -82,6 +82,11 @@ for number,job in enumerate(jobs, start=1):
         company = "Not specified" 
     print(f"Company: {company}")
 
+    deadline = job.get('application_deadline')
+    if deadline is None or deadline == "" :
+        deadline = "Not specified"
+    print(f"application_deadline: {deadline}")
+
 
 
 
