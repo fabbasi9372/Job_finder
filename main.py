@@ -1,6 +1,6 @@
 import requests
 from job_class import Job
-
+import csv
 
 url = "https://jobsearch.api.jobtechdev.se/search"
 
@@ -93,7 +93,20 @@ def create_job(ad) :
 
     return Job(title, link, company, salary, deadline,city,ad_id,apply_info)
 
-#! ---------- Function:  ----------
+#! ---------- Function: SAVE JOBAS ----------
+def save_jobs(job_list):
+        with open("jobs.csv", "w", newline="", encoding="utf-8-sig") as AF_file:
+            writer = csv.writer(AF_file)
+            writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary"])
+            for job in job_list:
+                writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
+
+
+
+
+
+
+
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
 while city not in municipality_codes :
@@ -106,7 +119,15 @@ number_of_ads= get_number("How many ads would you like to see? ")
 jobs = search_jobs(job_title, city , number_of_ads)
 show_jobs(jobs)
 
+if jobs:
+    job_list = []
+    for ad in jobs:
+        job = create_job(ad)
+        job_list.append(job)
+        save_jobs(job_list)
+        print("Saved to jobs.csv")
 
+# print(len(job_list))
 
 
 
