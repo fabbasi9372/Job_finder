@@ -68,13 +68,9 @@ def show_jobs(jobs):
 def create_job(ad) :
     title = ad['headline']
     link = ad['webpage_url']
-
     salary = ad.get('salary_description')  or "Not specified"
-    # if salary is None or salary =="":
-    #     salary = "Not specified"
     employer = ad.get('employer') or {}
     company = employer.get('name')  or "Not specified"
-
     deadline = ad.get('application_deadline')  or "Not specified"
     if deadline != "Not specified":
         deadline = deadline[:10]
@@ -84,10 +80,7 @@ def create_job(ad) :
     #     deadline = deadline[:10]
     address = ad.get('workplace_address') or {}
     city = address.get('city')  or "Not specified"
-    # if city is None or city == "" :
-    #     city = "Not specified"
     ad_id = ad['id']
-
     details = ad.get('application_details') or {}
     apply_info = details.get('email') or details.get('url') or "Not specified"
 
@@ -112,7 +105,6 @@ def make_filename(job_title, city):
     return safe_name.lower() + ".csv"
 
 #! ----------------------------------------------------------------
-#! ----------------------------------------------------------------
 
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
@@ -135,7 +127,15 @@ if jobs:
     save_jobs(job_list, csv_name)
     print(f"Saved to {csv_name}")
 
-# print(len(job_list))
+    answer = input("Which ads did you apply to? Enter numbers like 1,3 (or press Enter for none): ").strip()
+    numbers = []
+    for part in answer.split(","):
+        part = part.strip()
+        if part.isdigit() and 1 <= int(part) <= len(job_list) and int(part) not in numbers:
+            numbers.append(int(part))
+    print(numbers)
+
+
 
 
 
