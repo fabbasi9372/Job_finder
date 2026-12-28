@@ -1,7 +1,7 @@
 import requests
 from job_class import Job
 import csv
-
+import os
 url = "https://jobsearch.api.jobtechdev.se/search"
 
 municipality_codes = { 
@@ -104,6 +104,15 @@ def make_filename(job_title, city):
             safe_name += "_"
     return safe_name.lower() + ".csv"
 
+#! ---------- Function: SAVE APPLIED JOBS ----------
+def save_applied_jobs(applied_jobs):
+    file_is_new = not os.path.exists("applied.csv")
+    with open("applied.csv", "a", newline="", encoding="utf-8-sig") as file:
+        writer = csv.writer(file)
+        if file_is_new:
+            writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary"])
+        for job in applied_jobs:
+            writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
 #! ----------------------------------------------------------------
 
 job_title=get_required_input("What job are you looking for? ")
@@ -133,7 +142,14 @@ if jobs:
         part = part.strip()
         if part.isdigit() and 1 <= int(part) <= len(job_list) and int(part) not in numbers:
             numbers.append(int(part))
-    print(numbers)
+    applied_jobs = []
+    for number in numbers:
+        applied_jobs.append(job_list[number - 1])
+    if applied_jobs:
+        save_applied_jobs(applied_jobs)
+        print(f"Saved {len(applied_jobs)} applied job(s) to applied.csv")
+   
+
 
 
 
