@@ -20,10 +20,10 @@ def get_required_input(prompt):
     return user_answer
 
 #! ---------- Function: GET NUMBER ----------
-def get_number(prompt):
+def get_number(prompt, max_value=100):
     answer = get_required_input(prompt)
-    while not answer.isdigit() or int(answer)== 0 :
-        print("Please enter a number greater than 0, for example 5. ")
+    while not answer.isdigit() or int(answer) == 0 or int(answer) > max_value:
+        print(f"Please enter a number between 1 and {max_value}, for example 5. ")
         answer = get_required_input(prompt)
     answer = int(answer)
     return answer 
@@ -38,8 +38,8 @@ def search_jobs(job_title,city,limit):
     try:
         response = requests.get(url=url,params=params,timeout=15)
         data = response.json()
-        return data['hits']
-    
+        return data.get('hits')
+
     except requests.exceptions.RequestException:
         print("Could not connect. Check your internet connection.")
         return None
@@ -95,7 +95,7 @@ def save_jobs(job_list, filename):
                 writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
 
 def make_filename(job_title, city):
-    name = f"{job_title}_{city}"
+    name = f"{job_title[:40]}_{city}"
     safe_name = ""
     for char in name:
         if char.isalnum() or char == "_":
@@ -106,13 +106,29 @@ def make_filename(job_title, city):
 
 #! ---------- Function: SAVE APPLIED JOBS ----------
 def save_applied_jobs(applied_jobs):
+    added = 0
+    saved_ids = get_saved_ids()
     file_is_new = not os.path.exists("applied.csv")
     with open("applied.csv", "a", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         if file_is_new:
             writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary"])
         for job in applied_jobs:
-            writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
+            if str(job.ad_id) not in saved_ids:
+                writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
+                added += 1
+    return added                                
+#! ---------- Function: GET SAVED IAs ----------
+def get_saved_ids():
+    saved_ids = []
+    if os.path.exists("applied.csv"):
+        with open("applied.csv", encoding="utf-8-sig") as file:
+            reader = csv.reader(file)
+            next(reader, None)
+            for row in reader:
+                if len(row) > 3:
+                    saved_ids.append(row[3])
+    return saved_ids
 #! ----------------------------------------------------------------
 
 job_title=get_required_input("What job are you looking for? ")
@@ -133,8 +149,11 @@ if jobs:
     for ad in jobs:
         job = create_job(ad)
         job_list.append(job)
-    save_jobs(job_list, csv_name)
-    print(f"Saved to {csv_name}")
+    try:
+        save_jobs(job_list, csv_name)
+        print(f"Saved to {csv_name}")
+    except OSError:
+        print(f"Could not save {csv_name}. If it is open in Excel, close it and try again.")
 
     answer = input("Which ads did you apply to? Enter numbers like 1,3 (or press Enter for none): ").strip()
     numbers = []
@@ -142,12 +161,17 @@ if jobs:
         part = part.strip()
         if part.isdigit() and 1 <= int(part) <= len(job_list) and int(part) not in numbers:
             numbers.append(int(part))
+    if answer != "" and len(numbers) == 0:
+        print(f"No valid numbers entered. Use numbers from 1 to {len(job_list)}.")
     applied_jobs = []
     for number in numbers:
         applied_jobs.append(job_list[number - 1])
     if applied_jobs:
-        save_applied_jobs(applied_jobs)
-        print(f"Saved {len(applied_jobs)} applied job(s) to applied.csv")
+        try:
+            added = save_applied_jobs(applied_jobs)
+            print(f"Saved {added} new applied job(s) to applied.csv")
+        except OSError:
+            print("Could not save applied.csv. If it is open in Excel, close it and try again.")
    
 
 
