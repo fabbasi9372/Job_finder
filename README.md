@@ -75,11 +75,22 @@ The CSV files use UTF-8 with a BOM so that Excel shows `å`, `ä` and `ö` corre
 Close a CSV file in Excel before running the program again, otherwise it cannot be saved.
 CSV files are listed in `.gitignore` and are not committed.
 
+## Tests
+
+The tests use [pytest](https://pytest.org). They do not use the internet and they work in
+temporary folders, so they never touch your real CSV files.
+
+```bash
+pip install pytest
+python -m pytest
+```
+
 ## Project structure
 
 ```
 main.py          # the program: input, API search, display and saving
 job_class.py     # the Job class that holds the data of one ad
+test_main.py     # automated tests
 requirements.txt # Python dependencies
 ```
 
