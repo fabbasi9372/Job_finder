@@ -2,7 +2,8 @@ import requests
 from job_class import Job
 import csv
 import os
-url = "https://jobsearch.api.jobtechdev.se/search"
+from datetime import date, datetime
+url ="https://jobsearch.api.jobtechdev.se/search"
 
 municipality_codes = { 
     'lulea': '2580','pitea': '2581','boden': '2582','kalix': '2514',
@@ -104,18 +105,41 @@ def make_filename(job_title, city):
             safe_name += "_"
     return safe_name.lower() + ".csv"
 
+#! ---------- Function: GET APPLY DATE ----------
+def get_apply_date():
+    today = date.today().isoformat()
+    answer = input(f"Applied date (YYYY-MM-DD), or press Enter for today ({today}): ").strip()
+    while answer != "":
+        try:
+            return datetime.strptime(answer, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            answer = input("Invalid date. Use YYYY-MM-DD, for example 2026-12-28, or press Enter for today: ").strip()
+    return today
+
+#! ---------- Function: ADD DATE COLUMN ----------
+def add_date_column_if_missing():
+    if not os.path.exists("applied.csv"):
+        return
+    with open("applied.csv", encoding="utf-8-sig", newline="") as file:
+        rows = list(csv.reader(file))
+    if rows and "Applied date" not in rows[0]:
+        rows[0].append("Applied date")
+        with open("applied.csv", "w", newline="", encoding="utf-8-sig") as file:
+            csv.writer(file).writerows(rows)
+
 #! ---------- Function: SAVE APPLIED JOBS ----------
-def save_applied_jobs(applied_jobs):
+def save_applied_jobs(applied_jobs, applied_date):
     added = 0
+    add_date_column_if_missing()
     saved_ids = get_saved_ids()
-    file_is_new = not os.path.exists("applied.csv")
+    file_is_new = not os.path.exists("applied.csv") or os.path.getsize("applied.csv") == 0
     with open("applied.csv", "a", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         if file_is_new:
-            writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary"])
+            writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary", "Applied date"])
         for job in applied_jobs:
             if str(job.ad_id) not in saved_ids:
-                writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
+                writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary, applied_date])
                 added += 1
     return added                                
 #! ---------- Function: GET SAVED IAs ----------
@@ -167,8 +191,9 @@ if jobs:
     for number in numbers:
         applied_jobs.append(job_list[number - 1])
     if applied_jobs:
+        applied_date = get_apply_date()
         try:
-            added = save_applied_jobs(applied_jobs)
+            added = save_applied_jobs(applied_jobs, applied_date)
             print(f"Saved {added} new applied job(s) to applied.csv")
         except OSError:
             print("Could not save applied.csv. If it is open in Excel, close it and try again.")
