@@ -94,18 +94,25 @@ def create_job(ad) :
     return Job(title, link, company, salary, deadline,city,ad_id,apply_info)
 
 #! ---------- Function: SAVE JOBAS ----------
-def save_jobs(job_list):
-        with open("jobs.csv", "w", newline="", encoding="utf-8-sig") as AF_file:
+def save_jobs(job_list, filename):
+        with open(filename, "w", newline="", encoding="utf-8-sig") as AF_file:
             writer = csv.writer(AF_file)
             writer.writerow(["Title", "Company", "City", "Ad ID", "Link", "Apply info", "Deadline", "Salary"])
             for job in job_list:
                 writer.writerow([job.title, job.company, job.city, job.ad_id, job.link, job.apply_info, job.deadline, job.salary])
 
+def make_filename(job_title, city):
+    name = f"{job_title}_{city}"
+    safe_name = ""
+    for char in name:
+        if char.isalnum() or char == "_":
+            safe_name += char
+        elif char == " ":
+            safe_name += "_"
+    return safe_name.lower() + ".csv"
 
-
-
-
-
+#! ----------------------------------------------------------------
+#! ----------------------------------------------------------------
 
 job_title=get_required_input("What job are you looking for? ")
 city=(get_required_input("which city are you looking for job in? ")).lower()
@@ -119,13 +126,14 @@ number_of_ads= get_number("How many ads would you like to see? ")
 jobs = search_jobs(job_title, city , number_of_ads)
 show_jobs(jobs)
 
+csv_name = make_filename(job_title, city)
 if jobs:
     job_list = []
     for ad in jobs:
         job = create_job(ad)
         job_list.append(job)
-        save_jobs(job_list)
-        print("Saved to jobs.csv")
+    save_jobs(job_list, csv_name)
+    print(f"Saved to {csv_name}")
 
 # print(len(job_list))
 
